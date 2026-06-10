@@ -1,0 +1,204 @@
+body{
+    margin: 0px;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.login-container{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.1);
+        z-index: 1;
+    }
+    
+    &-content{
+        width: 420px;
+        margin: 0 auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        &-bg{
+            padding: 40px 30px;
+            background-color: transparent;
+            border-radius: 15px;
+        }
+        &-top{
+            text-align: center;
+            padding-bottom: 40px;
+            margin-bottom: 10px;
+        }
+        &-main{
+            width: 100%;
+            margin: 0 auto;
+        }
+    }
+}
+
+.login-title{
+    font-size: 28px;
+    color: #2c3e50;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+.el-form-item {
+    margin-bottom: 24px;
+    
+    .el-input {
+        .el-input__wrapper {
+            border-radius: 12px;
+            border: 2px solid #e8e8e8;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            box-shadow: none;
+            
+            &:hover {
+                border-color: #667eea;
+                background: #fff;
+            }
+            
+            &.is-focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+                background: #fff;
+            }
+        }
+        
+        .el-input__inner {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 500;
+            
+            &::placeholder {
+                color: #a0a4a8;
+                font-weight: 400;
+            }
+        }
+    }
+}
+
+
+
+input:-internal-autofill-selected {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: rgb(255, 255, 255) !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    transition-delay: 500000s;
+    transition: background-color 50000s ease-out;
+    -webkit-transition-delay: 50000s;
+    -webkit-transition: background-color 50000s ease-out;
+}
+
+// 添加一些动画效果
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container-content {
+    animation: fadeInUp 0.6s ease-out;
+    
+    // 将按钮样式限定在登录页面内
+    .el-button {
+        border-radius: 12px;
+        height: 48px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+/* 删除全局的 .el-button 样式 */
+/* 
+.el-button {
+    border-radius: 12px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+*/
+
+// 响应式设计
+@media (max-width: 480px) {
+    .login-container-content {
+        width: 90%;
+        margin: 20px;
+        padding: 15px;
+    }
+    
+    .login-container-content-bg {
+        padding: 30px 20px;
+    }
+}
